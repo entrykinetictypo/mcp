@@ -1,0 +1,13 @@
+# Typography production workflow
+
+When asked for a new Entry kinetic typography project, start from a new motion plan in the user workspace. Use only supplied audio/artwork or original visual assets. Keep the .ent editable with individual letter sprites, shared motion functions, named groups, and short per-object scripts. Plan exact timings and varied motion before building. Use local inspect and actual EntryJS benchmark tools; report both measurable results and unchecked vocal sync and desktop compatibility. Do not claim a static preview proves runtime quality. Save under a new name unless the user explicitly requests replacement.
+
+Use the README and examples/demo.json as the plan reference. Scale artwork for a 480×270 Entry stage. Use named scene signals to avoid starting inactive tracks at time zero. Choose distinct compositions for adjacent lyrics, maintain subtitle readability, and finish without unbounded loop or clone accumulation.
+
+Select design, motion, or hybrid before planning. Follow STYLE_GUIDE.md. For motion work, prioritize continuous paths and distinct transition logic over reusing the same entrance; use after-keyframes or custom object tracks. For vocal timing, use entry_align_vocals and entry_apply_vocal_timing when the user supplied audio and lyrics. Review unmatched and low-confidence words; do not claim ASR estimates are exact.
+
+Before a new typography plan, read REFERENCE_CATALOG.json or call entry_reference_catalog. Use only evidence-marked general techniques and record whether inspiration is visual, author description, or editor observation. For reference projects supplied by the user, call entry_analyze_reference to inspect static structures and do not claim static counts are actual animation or frame rate. Use the arc and advanced curve schema in README for varied original motions. No external project music fetching/playback, and no importing creator assets or duplicating their sequences.
+For bounce requests use examples/bounce.json. Schedule bounces on holds only. Use fixed:true for subtitles. Check the result with trace_names.
+
+v0.5: use camera keys as documented in README and examples/camera.json. Enable compose_motion for overlapping local reactions. The holds-only restriction applies only to legacy plans. Inspect transformed samples and fixed captions with trace_names. Use the detailed insights report for static project analysis.
+For v0.6 motion plans use examples/focus.json for continuous tracking and fit, apply brief shakes on selected impacts, use subtle parallax on scenery and keep captions fixed. Validate shot targets and actual EntryJS traces.

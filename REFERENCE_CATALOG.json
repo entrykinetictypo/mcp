@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-24",
+  "provenance": "Public Entry profile lists, public utility project descriptions, and visible block editor menus. No external music downloaded or played. No creator asset or function code copied.",
+  "scope": {"profiles":8,"listed_projects":341,"arts_category":175,"other_category":166,"full_animated_works_inspected":0,"utility_editors_inspected":3},
+  "evidence_levels": {"list":"Profile/title/category only; not proof of motion behavior.","thumbnail":"Static image observation only.","description":"Author's public description, not independent execution test.","editor":"Visible editable function calls/menus; not all function definitions or runtime behavior."},
+  "artists": [
+    {
+      "name":"튜포","profile":"https://playentry.org/profile/5f3b277a4135e70165179a54/project?sort=created&term=all&isOpen=all","reference_group":"design_candidate",
+      "categories":{"예술":18},"evidence":["list","thumbnail"],"observed":"All 18 public listings are arts; representative thumbnails show pink/pastel radial composition and a dark red/black high-contrast composition. Only static thumbnails of recent works viewed.",
+      "candidates":[["FUNNY","6a6a853df51215cf789c7e7a"],["SKY PASS (Feat.BOBBY)","6a657dc68ffe187bcdd00784"],["왓이즈러브 6파트","6a723cfa0ac7058db3f523b9"],["시차 8파트","6a60ef09bb32a303ff3caacf"],["CORTIS - REDRED","6a528b12fe6d0d01fad28ea6"],["우원재-시차","6963ec96daee704b34c8942d"],["Dream","67e1637067a11ab6fa0a036d"],["Possibility","67d4d892ac64e09be2ca283e"],["윤하 - 사건의 지평선 1파트","679f0fad4ecb5881d34b5d34"],["pH-1 - FLAT COKE","6790e1d6902ff66a5ebaad45"],["COLOR!","6725c544801e2fefc362cb27"],["AIR","67224c5dd0ae33067c21d675"],["IU-Coin 키네틱 타이포그래피","6720b2bfbf88182be595a161"],["기리보이 - 거지 키네틱 타이포그래피","6704f854eff3005c9c282442"],["달의하루 - 염라","66ebb9795d1dd8417b006ffd"],["윤하-Black hole 6팥","66e0d73d0f38ed8e7d63c17d"],["pH-1 - You Don't Know my name","66dbf2b6d8609fd0dfab931e"],["BewhY-Day Day 키네틱 타이포그래피","66cfa65e9697d55be6101064"]],
+      "lesson":"Investigate composition contrast, typography scale, abstract geometric accents and palettes; design classification is provisional."
+    },
+    {
+      "name":"COVER","profile":"https://playentry.org/profile/6a8ad2453a80d3c167e632da/project?sort=created&term=all&isOpen=all","reference_group":"motion",
+      "categories":{"예술":11},"evidence":["list"],"observed":"Many numbered collaboration parts; one work title explicitly claims one object. Its implementation and performance are unverified.",
+      "candidates":[["붕붕 대합작 2파트","6b06a59e81adb664d967e55c"],["(무)책임집합체 대합작 7파트 선공개","6b012346ba2078b3b75f36c5"],["on to the next 7파트","6aeac453ff27bef70cd49281"],["Control! 타이포그래피","6ab3f9491c606f8102f84d30"],["시차 20인 타이포그래피 6파트","6a92d46d3493b11669c9a547"],["REDRED 대합작 모집 9파트","6a91bb8279ca2e2b3772a605"],["(1옵젝) 호미들 사이렌 타이포그래피","6a8ad59c2a25e73511ac9ebc"]],
+      "lesson":"Study collaboration boundary timing and object-count optimization, not automatic conversion to one sprite. Editable letter objects remain the default."
+    },
+    {
+      "name":"순부두찌개훔냠냠","profile":"https://playentry.org/profile/614297ac5ec65700cebd9e54/project?sort=created&term=all&isOpen=all","reference_group":"motion",
+      "categories":{"예술":17,"기타":1},"evidence":["list"],"observed":"Mostly collaboration part titles; a fractal zoom work is a separate non-typography candidate.",
+      "candidates":[["밤비(Bambi) 3파트","6afe7788ba2078b3b783fe06"],["(무)책임집합체 5파트","6afc57702b079b47d35d356d"],["on to the next 7 + 8","6af034d79af9da1e3cb37949"],["NEMESIS 2파트","6aef12f7196af6803ff6d606"],["MBTI 12파트","6adc2305ffe6299b7f154704"],["가게송 타이포 6파트","6ac351a32b1421c858c71521"],["양자실린더 타이포그래피 10파트","6ab90155e105fc2969e00f50"],["붕붕 타이포 13파트","6aae735ba54bf556ee5b9bda"]],
+      "lesson":"Use numbered collaboration sections to compare entrance and exit transitions later; no specific motion technique verified."
+    },
+    {
+      "name":"Trick_","profile":"https://playentry.org/profile/617a4e7d7d529b051e5ce780/project?sort=created&term=all&isOpen=all","reference_group":"motion",
+      "categories":{"예술":33,"기타":81,"생활과 도구":2,"지식 공유":13,"스토리텔링":4,"게임":11},"evidence":["list","description","editor"],"observed":"Author describes a circular-motion utility motivated by camera-based circles, continuity of ease in/out and optional heading. Editor shows timer waits, vibration, property easing, bounce, text opacity and camera-ease function calls.",
+      "utilities":[["Trick_ ease circle v1.1","https://playentry.org/project/6a47d9e5b0f4bc2d2a30d6a0"],["지구 그림자 함수","https://playentry.org/project/69820b729f86aa2936bfaa34"],["글상자 블러 효과","https://playentry.org/project/6910965bdbe9718c02bb0adc"]],
+      "candidates":[["양자실린더 #1","6ab7b5793f20d803ed2b1df3"],["HEAT","6a7200c1e33adbcd1a350398"],["on to the next #1","6a50f6917864714ebab26bcd"],["느린 심장박동","69d0b7deadb0e1404d154099"],["NEMESIS","69aaf7a83b8eefd9bf5a6e0d"]],
+      "lesson":"Implement original reusable arc and time-based position routines. Camera rig is a research direction, not implemented just by listing the creator."
+    },
+    {
+      "name":"메이니","profile":"https://playentry.org/profile/62ecc982534258001a955172/project?sort=created&term=all&isOpen=all","reference_group":"motion",
+      "categories":{"예술":62,"기타":6,"지식 공유":4,"게임":3,"스토리텔링":1},"evidence":["list","description","editor"],"observed":"Shared motion functions parameterize coordinate movement and repeats. Editor exposes x/y travel, separate x/y bounce, fast bounce, rotation, blink, scale, vertical and horizontal stretch; author distinguishes the system from typical ease.",
+      "utilities":[["메이니 함수 다시 나눔","https://playentry.org/project/6886e9ebefd4b05010e129d5"],["타이포 코드 공유","https://playentry.org/project/6832e4d73b977598ef9fc722"],["메이니 ease 출시 ?!","https://playentry.org/project/690975d9638fc6b52ab4ecd9"]],
+      "candidates":[["도쿄 테디베어","6ad21e1f6d36030cc014ec52"],["윙크","6aa5dacf41b0942c46a73ae9"],["왓이즈러브","6a82d0dfaaddeba856e61d29"],["RED RED","6a5772cba85f96651d2f8541"],["IRIS OUT","69fe86757bd7aff970baa77b"],["목숨 21인 타이포그래피 합작 모집","69f7e060646e3a0ecfb189e5"]],
+      "lesson":"Make independent motion primitives and assemble distinct sequences; time-based implementation avoids repeating frame-count dependent scripts."
+    },
+    {
+      "name":"_헤헷","profile":"https://playentry.org/profile/68dd09afcf23a8b9bd3af068/project?sort=created&term=all&isOpen=all","reference_group":"additional",
+      "categories":{"예술":6,"기타":5},"evidence":["list"],"observed":"Public listings include first typography, multiple art works, and a tutorial example. Underlying specific movement and tutorial contents not reviewed.",
+      "candidates":[["instagram","6a032b3b128557d24219e078"],["NEMESIS","69c743b7c187aa00282b8866"],["7파트","69b6196475ff4ef6056e41d0"],["첫 타이포!!","6969a6c4077e5bc062946e26"],["노팁 예제","69ab857329cc1f022cc0c0e0"]],
+      "lesson":"Compare early and later typography later, do not infer particular strengths from titles."
+    },
+    {
+      "name":"큐티발영위","profile":"https://playentry.org/profile/63d120bc84e3bc004aedf217/project?sort=created&term=all&isOpen=all","reference_group":"additional",
+      "categories":{"예술":10,"생활과 도구":1,"게임":3},"evidence":["list"],"observed":"Art, tool, and game projects are separate categories; most recent arts are candidates, not confirmed typography.",
+      "candidates":[["IRIS OUT #3","6970d3fb100ab64b750949d7"],["과치환","68e6263854e1c2194f732de3"],["일약","68ceceb595ab5ed59f90ea6d"],["사이언스","68aef7c99961dbcd44ecb1e7"],["도깨비꽃","68a18e7df3d55469088f06a5"],["Apple - Don't Blink","684acba0f18f5ee7089b711e"],["자코","680ba6033fdffdcecb6f6624"]],
+      "lesson":"Separate art/motion samples from tools and games; verify typography versus pure motion graphic before learning."
+    },
+    {
+      "name":"bpdq","profile":"https://playentry.org/profile/642d62c7bd7a740037999854/project?sort=created&term=all&isOpen=all","reference_group":"additional_technical",
+      "categories":{"예술":18,"지식 공유":4,"게임":15,"생활과 도구":6,"기타":6},"evidence":["list","description","editor"],"observed":"Public easing tutorial and editor show normalized time mapping, remapping, power, sine, circular, back, and elastic with controllable parameters. A separate art title claims one text box; not inspected.",
+      "utilities":[["나도 ease함수 만들래 v1.12","https://playentry.org/project/68e97caae7f61a6e53f4542c"],["ease 노하우","https://playentry.org/community/tips/68f4e473482fd1f628f5d30c"]],
+      "candidates":[["모시모시","6a83c6beb4f7d4b9db0109de"],["알이디알이디","6a784a4a34483383f98fdff4"],["IRIS OUT 이어달리기","69fa13b0d5f3ec8b31890bf9"],["O-O-O#","69f5a770e18d6e5fedd35dfe"],["글상자 1개로 bad apple!","69da1b9ad8299f5b276bd9b1"],["Heat","69be856e44acb345da5f65ec"]],
+      "lesson":"Use clamped normalized time and mathematically varied eased progress. Separate overshooting movement from opacity/scale. Implement independently rather than importing code."
+    }
+  ]
+}

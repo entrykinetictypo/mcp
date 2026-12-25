@@ -1,0 +1,12 @@
+[mcp_servers.entry_typography]
+command = "python"
+args = ["C:\\EntryTypography\\mcp_server.py"]
+tool_timeout_sec = 900
+
+[mcp_servers.entry_typography.env]
+ENTRY_WORKSPACE = "C:\\EntryTypography"
+
+# Existing MCP can be enabled alongside the harness:
+# [mcp_servers.entry]
+# command = "cmd"
+# args = ["/c", "npx", "-y", "entry-offline-mcp"]

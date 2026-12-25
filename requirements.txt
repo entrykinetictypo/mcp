@@ -1,0 +1,4 @@
+Pillow>=10.1,<13
+playwright>=1.50,<2
+tomlkit>=0.13,<1
+imageio-ffmpeg>=0.5,<1
