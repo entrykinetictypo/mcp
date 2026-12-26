@@ -55,7 +55,11 @@
 
 ZIP을 고정 폴더에 풀고 INSTALL.bat을 실행한다. 설치 중 인터넷과 일부 설치 승인 절차가 필요하다. 배치 파일의 PowerShell 실행 정책은 해당 프로세스에만 적용된다.
 
-1. 기본 설치는 Python 3.10 이상과 가상환경의 Pillow, imageio-ffmpeg를 사용한다. OPEN.bat을 실행하면 예제 제작, 모션 계획 JSON을 .ent로 변환, 작품 .ent 또는 project.json 분석이 가능하다. GUI에는 tkinter가 필요하다. 새 파일 이름으로 저장한다.
+두 설치 모드 모두 64비트 Python 3.12를 사용합니다. 기존 `.venv`가 호환되면 재사용하고, 없으면 설치 경로와 `py -3.12` 등을 확인한 뒤 필요할 때 WinGet으로 설치합니다. WinGet이 없다면 64비트 Python 3.12를 직접 설치한 후 다시 실행하세요. 다른 버전의 가상환경은 `.venv-backup-날짜-시간`으로 보관합니다. 기존 Python을 삭제할 필요가 없습니다.
+
+3.15에서 onnxruntime 설치가 실패한 경우 Codex와 OPEN.bat을 닫고 최신 ZIP의 `INSTALL.bat`과 `windows.ps1`을 기존 폴더에 덮어쓴 뒤 2번을 다시 선택하세요. 설치 폴더의 CMD에서 `.venv\Scripts\python.exe --version`으로 3.12인지 확인하세요.
+
+1. 기본 설치는 Python 3.12과 가상환경의 Pillow, imageio-ffmpeg를 사용한다. OPEN.bat을 실행하면 예제 제작, 모션 계획 JSON을 .ent로 변환, 작품 .ent 또는 project.json 분석이 가능하다. GUI에는 tkinter가 필요하다. 새 파일 이름으로 저장한다.
 2. 전체 설치는 기본 도구 외에 Node.js/npm, Codex CLI, EntryJS, Chromium, Whisper를 준비하고 사용자 Codex 설정에 등록한다. Python이나 npm이 없으면 winget으로 설치를 시도한다. winget이 없으면 안내된 프로그램을 직접 설치한다. Node.js는 22 이상을 권장한다. 최초 보컬 분석에는 모델 다운로드가 필요하다. Codex 로그인은 직접 진행한다. 일반 웹 채팅에는 자동 연결되지 않는다.
 
 기존 v0.4가 다른 폴더에 등록되어 있으면 사용자 설정 보호를 위해 등록 단계가 멈춘다. 기존 경로를 확인하고 새 폴더로 교체하려면 새 폴더 CMD에서 다음을 실행한다.
