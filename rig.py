@@ -2,7 +2,7 @@
 from functools import lru_cache
 from math import sin,cos,pi,radians,ceil,isfinite
 from PIL import Image
-from bounce import events,check
+from bounce import events,check,spring_cuts
 from camera import sample,world
 
 class Rig:
@@ -37,6 +37,7 @@ class Rig:
                         with Image.open(folder/tr['image']) as im:w,h=[v/2 for v in im.size]
                     else:w,h=tr.get('size',[480,270])
                     hits=list(events(tr.get('bounces',[]),index=tr.get('_index',0)))
+                    self.cuts.update(spring_cuts(hits,0,d['duration']))
                     targets.append((keys,hits,w,h))
                     self.cuts.update(k['t'] for k in keys if a<k['t']<b)
                     self.cuts.update(t for x,y,*_ in hits for t in (x,y) if a<t<b)

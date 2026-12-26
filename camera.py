@@ -1,9 +1,31 @@
 """Compose world tracks, local reactions and screen transforms before Entry export."""
 import math
 from bisect import bisect_right
-from bounce import events,check
+from bounce import events,check,response,spring_cuts
+
+FAMILIES=('sine','quad','cubic','quart','quint','circ','back','elastic','bounce')
+COMBINATIONS=tuple(f+'_'+m for f in FAMILIES for m in ('in','out','inout','outin'))
+
+def inward(f,t):
+    if f=='sine':return 1-math.cos(math.pi*t/2)
+    if f=='circ':return 1-math.sqrt(max(0,1-t*t))
+    if f=='back':return t*t*(2.7*t-1.7)
+    if f=='elastic':return t**3*math.cos(3*math.pi*(1-t))
+    if f=='bounce':
+        x=1-t
+        for stop,offset,floor in ((1,0,0),(2,1.5,.75),(2.5,2.25,.9375),(3,2.625,.984375)):
+            if 2.75*x<stop:return 1-floor-(2.75*x-offset)**2
+    return t**{'quad':2,'cubic':3,'quart':4,'quint':5}[f]
 
 def ease(k,t):
+    if k in COMBINATIONS and k not in ("sine_in","cubic_in","cubic_out","circ_in","circ_out","back_out","elastic_out"):
+        family,mode=k.split('_')
+        if mode in ('inout','outin'):
+            i=int(t>=.5)
+            side=('in','out')[i ^ int(mode=='outin')]
+            return (i+ease(family+'_'+side,2*t-i))/2
+        return inward(family,t) if mode=='in' else 1-inward(family,1-t)
+
     q=1-t
     return {'linear':t,'out':math.sin(math.pi*t/2),'in':t*t,'smooth':.5-.5*math.cos(math.pi*t),
       'sine_in':1-math.cos(math.pi*t/2),'cubic_in':t**3,'cubic_out':1-q**3,
@@ -40,7 +62,7 @@ def world(keys,local,t):
     x,y,s,r,alpha=sample(keys,t,('x','y','scale','rotation','alpha'))
     for a,b,kind,v,g in local:
         if a<t<b:
-            u=(t-a)/(b-a);p=4*g*u*(1-u)
+            u=(t-a)/(b-a);p=response(v,g,u)
             x+=v.get('dx',0)*p;y+=v.get('dy',0)*p
             s*=1+v.get('amount',0)*p;r+=v.get('degrees',0)*p
     return x,y,s,r,alpha
@@ -65,7 +87,7 @@ def compose(track,keys,end,cam,hits,rig=None):
             x,y=cx+dx+w.real,cy+dy+w.imag;s*=z;r+=angle
         for a,b,_,v,g in hits:
             if a<t<b:
-                u=(t-a)/(b-a);p=4*g*u*(1-u);z=p*v.get('zoom',0)
+                u=(t-a)/(b-a);p=response(v,g,u);z=p*v.get('zoom',0)
                 x+=p*v.get('dx',0)+z*(x-v.get('cx',0))
                 y+=p*v.get('dy',0)+z*(y-v.get('cy',0));s*=1+z
         check(s>0,'nonpositive scale in composite')
@@ -74,6 +96,12 @@ def compose(track,keys,end,cam,hits,rig=None):
     if rig and cam:cuts.update(t for t in rig.cuts if start<t<end)
     cuts.update(k['t'] for k in keys+cam if start<k['t']<end)
     cuts.update(t for a,b,*_ in local+hits for t in (a,b) if start<t<end)
+    cuts.update(spring_cuts(local+hits,start,end))
+    for seq in (keys,cam):
+        for a,b in zip(seq,seq[1:]):
+            if b['ease'].endswith(('inout','outin')) or b['ease'].startswith(('elastic_','bounce_')):
+                n=16 if b['ease'].startswith(('elastic_','bounce_')) else 2
+                cuts.update(t for i in range(1,n) if start<(t:=a['t']+(b['t']-a['t'])*i/n)<end)
     out=[at(start)]
     def split(a,b):
         dt=b['t']-a['t']

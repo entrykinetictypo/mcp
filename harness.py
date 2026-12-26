@@ -5,6 +5,8 @@ from PIL import Image, ImageDraw, ImageFont
 import bounce, camera as lens, rig
 P=pathlib.Path
 CURVES=("linear","out","in","smooth","sine_in","cubic_in","cubic_out","circ_in","circ_out","back_out","elastic_out")
+NATIVE_CURVES=CURVES
+CURVES+=tuple(k for k in lens.COMBINATIONS if k not in NATIVE_CURVES)
 def dump(v): return json.dumps(v,ensure_ascii=False,separators=(',',':'))
 def need(x,msg):
     if not x: raise ValueError(msg)
@@ -164,6 +166,11 @@ def build(planpath,output):
     for i,track in enumerate(sorted(tracks,key=lambda x:-x.get('layer',1))):
         keys,end=keyframes(track,duration);name=track['name']
         composite=bool(director or d.get('camera') or d.get('compose_motion')) and (not track.get('fixed') or track.get('bounces'))
+        if not composite:
+            composite=(any(k['ease'] not in NATIVE_CURVES for k in keys)
+                       or any(v.get('model')=='spring' for v in track.get('bounces',[]))
+                       or (not track.get('fixed') and any(a<end and b>keys[0]['t'] and v.get('model')=='spring'
+                                                          for a,b,_,v,_ in camera)))
         if not composite and (camera or track.get("bounces")):
             composite=bounce.needs_composition(track,keys,end,camera)
         if composite:
@@ -250,4 +257,3 @@ def main():
         result=benchmark(args.project,args.seconds,args.runs,args.output)
     print(json.dumps(result,ensure_ascii=False,indent=2))
 if __name__=='__main__':main()
-

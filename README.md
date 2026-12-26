@@ -1,4 +1,29 @@
-# Entry Typography Harness 0.6
+# Entry Typography Harness 0.7
+
+## 스프링과 Ease 조합
+
+뉴핏시코드의 감쇠 바운스와 Ease 조합에서 아이디어를 얻었습니다. 스프링은 초시계 시간으로 감쇠 진동을 계산하고, 모션 경로를 엔트리 공용 함수 호출로 변환합니다. 카메라와 오브젝트가 동시에 움직여도 각 축의 기준값을 따로 유지합니다.
+
+1. 전체 설치 후 Codex에서 "examples/spring.json을 spring.ent로 만들고 EntryJS에서 Marker와 Lock을 추적해 줘"라고 요청하세요.
+2. 기본 설치에서는 OPEN.bat의 모션 계획 변환 버튼으로 같은 JSON을 선택하세요.
+3. 기존 설치를 업데이트할 때는 개인 파일을 백업하고 기존 설치 경로에 소스와 examples 폴더를 덮어쓴 다음 Codex를 재시작하세요. 새 의존성은 없습니다.
+
+```json
+{
+  "duration": 2,
+  "camera": [{"t":0},{"t":1.6,"rotation":15,"zoom":1.15,"ease":"sine_outin"}],
+  "camera_bounces": [{"model":"spring","t":0.4,"duration":1.2,"count":2,"decay":0.4,"zoom":0.08}],
+  "text_groups": [{"text":"POP","height":48,"start":0,"transition":0.6,"ease":"cubic_inout",
+    "bounces":[{"kind":"position","model":"spring","t":0.4,"duration":1.2,"count":2,"dy":24}]}]
+}
+```
+
+- 기존 바운스는 그대로 작동합니다. model을 spring으로 지정하면 기준 경로 양쪽으로 진동합니다. count는 왕복 횟수(1~8), decay는 한 주기 뒤 남는 진폭 비율(0 초과 1 미만)입니다. 기본값은 3회, 0.45, 0.8초입니다. 한 주기당 0.16초 이상을 확보하세요. 예를 들어 dy 24, decay 0.4이면 첫 위쪽 진폭은 24, 다음은 9.6입니다.
+- 글자와 오브젝트는 position(dx,dy), direction(degrees), scale(amount)을 씁니다. camera_bounces는 dx, dy, zoom, cx, cy를 지원합니다. 회전은 camera 키의 rotation으로 지정합니다. 확대율과 크기는 진동 중에도 양수가 되도록 설정하세요. fixed 자막은 카메라의 영향을 받지 않습니다.
+- Ease 이름은 sine, quad, cubic, quart, quint, circ, back, elastic, bounce 중 하나에 _in, _out, _inout, _outin을 붙입니다. 예를 들어 cubic_inout은 앞 절반에 가속하고 뒤 절반에 감속합니다. cubic_outin은 중간에서 느려집니다. 기존 linear, in, out, smooth도 유지됩니다.
+- 긴 진동이나 많은 글자를 합성하면 블록 수가 증가합니다. 실제 화면은 엔트리 프레임 간격과 선형 보간에 따라 오차가 생깁니다.
+- 전체 설치 환경에서 python test_spring.py로 36가지 조합의 수학적 성질과 4초짜리 EntryJS 합성 예제를 검사합니다. python test_release.py는 예제 빌드와 MCP 도구 호출을 검사합니다.
+
 
 ## 카메라 연출 빠른 시작
 
@@ -87,7 +112,7 @@ objects 또는 text_groups의 bounces 배열에 필요한 항목을 넣는다. �
 - 좌표는 현재 위치에서 dx, dy만큼 이동한다. 크기 amount 0.3은 최대 130%, -0.2는 최소 80%다. 방향 degrees는 오브젝트의 회전각 변화량이다.
 - t는 작품 시작 기준이다. 글자 그룹에는 stagger(글자당 지연 초)를 추가할 수 있다. 기본 duration 0.8초, count 3회(1~8), decay 0.45(0 초과 1 이하). 반동마다 높이는 decay배, 시간은 그 제곱근 배로 줄인다. 가장 짧은 반동은 0.05초 이상으로 지정한다.
 - 프로젝트 최상위 카메라 예시 `"camera_bounces":[{"t":4,"duration":1,"dx":8,"dy":-4,"zoom":0.12,"cx":0,"cy":0}]`. 기준점(cx,cy)에서 각 오브젝트의 위치와 크기를 함께 변환한다. zoom 0.12는 12% 확대다. 배경이나 자막 그룹에 `"fixed":true`를 지정하면 카메라 대상에서 제외된다.
-- 바운스는 진입 완료 후 정지 구간에 배치한다. 다음 이동을 늦추려면 그 시작 시각에 현재 위치와 같은 키를 하나 더 둔다. 동일 대상의 다른 이동이나 반동과 겹치면 컴파일 오류를 반환한다. 카메라 구간에는 대상들을 미리 등장시켜 둔다. 서로 다른 오브젝트는 동시 실행 가능하다.
+- 정지 구간의 단독 바운스는 공용 함수를 사용하며 이동이나 다른 바운스와 겹치면 자동 합성합니다.
 - 예제 검증은 설치 후 하네스 폴더에서 `python test_bounce.py`로 실행한다. 이 명령은 예제와 예제 보고서를 다시 생성한다.
 - v0.3을 이미 등록했다면 기존 등록 경로에 새 버전의 소스 파일을 덮어쓰고 Codex를 재시작한다. 개인 작업 파일을 먼저 백업한다. 새 경로에 설치하면 등록 경로도 갱신해야 한다.
 
@@ -210,4 +235,3 @@ MCP 추가 도구: `entry_align_vocals`, `entry_apply_vocal_timing`. 직접 CLI 
 .venv\Scripts\python.exe reference.py analyze example.ent --output analysis.json
 .venv\Scripts\python.exe harness.py build examples/advanced_motion.json advanced.ent
 ```
-

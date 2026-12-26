@@ -8,16 +8,22 @@ def events(items, camera=False, index=0):
     for v in items:
         kind='camera' if camera else v['kind']
         check(kind in MASK and (kind!='camera' or camera),'use camera_bounces for camera')
-        allowed={'t','duration','count','decay'} | (set() if camera else {'kind','stagger'}) | {
+        spring=v.get('model','pulse')=='spring'
+        check(v.get('model','pulse') in ('spring','pulse'),'unknown bounce model')
+        allowed={'model','t' ,'duration','count','decay'} | (set() if camera else {'kind','stagger'}) | {
           'position':{'dx','dy'},'scale':{'amount'},'direction':{'degrees'},
           'camera':{'dx','dy','zoom','cx','cy'}}[kind]
         check(not set(v)-allowed,'unexpected bounce parameter '+str(set(v)-allowed))
-        check(all(type(x) in (int,float) and math.isfinite(x) for k,x in v.items() if k!='kind'),'finite bounce parameters required')
+        check(all(type(x) in (int,float) and math.isfinite(x) for k,x in v.items() if k not in ('kind','model')),'finite bounce parameters required')
         start=v['t']+index*v.get('stagger',0)
         n=v.get('count',3); d=v.get('duration',.8); decay=v.get('decay',.45)
         check(type(n)==int and 1<=n<=8 and 0<decay<=1 and start>=0 and d>0,'invalid bounce timing/count/decay')
         check(v.get('zoom',0)>-1 and v.get('amount',0)>-1,'nonpositive peak scale')
         check(any(v.get(k,0) for k in ('dx','dy','amount','degrees','zoom')),'missing bounce amplitude')
+        if spring:
+            check(decay<1 and d>=.16*n,'spring requires decay < 1 and 160 ms per cycle')
+            yield (round(start,7),round(start+d,7),kind,v,1.)
+            continue
         weights=[decay**(i/2) for i in range(n)]
         check(d*weights[-1]/sum(weights)>=.05,'increase duration or reduce count for 50 ms minimum hop')
         for i,w in enumerate(weights):
@@ -86,3 +92,26 @@ def needs_composition(track, keys, end, camera):
                 return True
         cursor=b
     return False
+
+
+def response(v,g,u):
+    """Normalized signed damped impulse, evaluated in elapsed time."""
+    if v.get('model')!='spring':
+        return 4*g*u*(1-u)
+    if not 0<u<1:
+        return 0.
+    w=2*math.pi
+    loss=-math.log(v.get('decay',.45))
+    peak=math.atan2(w,loss)/w
+    t=u*v.get('count',3)
+    return math.exp(loss*(peak-t))*math.sin(w*t)/math.sin(w*peak)
+
+
+def spring_cuts(events,start,end):
+    for a,b,_,v,_ in events:
+        if v.get('model')=='spring':
+            n=4*v.get('count',3)
+            for i in range(1,n):
+                t=a+(b-a)*i/n
+                if start<t<end:
+                    yield t

@@ -1,0 +1,11 @@
+{"name":"GO WIDE / 06","duration":6,"mode":"motion",
+"shots":[{"mode":"follow","targets":["GO"],"start":0.6,"end":3,"blend":0.45},{"mode":"fit","targets":["GO","WIDE"],"start":3,"end":6,"blend":0.6,"padding":32,"bottom":40}],
+"camera":[{"t":0,"zoom":1.2},{"t":1.5,"zoom":1.6},{"t":3,"zoom":1,"rotation":-8},{"t":4,"rotation":0},{"t":6,"zoom":0.8}],
+"shakes":[{"t":1.6,"duration":0.65,"dx":10,"dy":6,"hz":5}],
+"objects":[{"name":"Night","color":"#11162C","layer":0,"fixed":true,"keys":[{"t":0}]},
+{"name":"Far","size":[420,1],"color":"#485074","parallax":0.2,"keys":[{"t":0,"y":-55}]},
+{"name":"Near","size":[120,3],"color":"#FF6551","parallax":1,"keys":[{"t":0,"y":-55}]},
+{"name":"Lock","layer":4,"color":"#F4C75B","fixed":true,"size":[36,3],"keys":[{"t":0,"y":-111}]}],
+"text_groups":[{"text":"GO","height":52,"x":-110,"color":"#ACF8D7","start":0,"transition":0.35,"motion":"rise","after":[{"t":2.45,"dx":190,"dy":30,"ease":"linear"},{"t":3.5,"dx":-80,"dy":16}]},
+{"text":"WIDE","height":52,"x":175,"color":"#FFCE60","start":2.6,"transition":0.25,"motion":"zoom","after":[{"t":4,"dx":45},{"t":5.4,"dx":-20}]},
+{"text":"FOCUS","fixed":true,"height":10,"y":-90,"spacing":4,"start":0,"transition":0.2,"motion":"rise"}]}

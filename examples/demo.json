@@ -1,0 +1,13 @@
+{
+  "name": "Typography Harness demo",
+  "duration": 4.0,
+  "groups": [{"name":"first","start":0},{"name":"second","start":2}],
+  "objects": [
+    {"name":"navy","size":[480,270],"color":"#0d1835","layer":0,"group":"first","keys":[{"t":0}],"end":2},
+    {"name":"gold","size":[480,270],"color":"#ffbb38","layer":0,"group":"second","keys":[{"t":2}]}
+  ],
+  "text_groups": [
+    {"name":"MOVE","text":"MOVE","height":64,"color":"#ffbb38","group":"first","start":0.1,"stagger":0.08,"transition":0.7,"motion":"spin","end":2,"y":12},
+    {"name":"TYPE","text":"TYPE","height":64,"color":"#0d1835","group":"second","start":2.1,"stagger":0.08,"transition":0.6,"motion":"drop","y":12}
+  ]
+}

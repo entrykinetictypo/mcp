@@ -1,0 +1,20 @@
+{
+  "name":"SPRING / 07", "mode":"motion", "duration":4,
+  "camera":[{"t":0},{"t":1.6,"x":12,"y":-8,"rotation":30,"zoom":1.2,"ease":"cubic_inout"},
+            {"t":1.85},{"t":3.6,"x":0,"y":0,"rotation":0,"zoom":1,"ease":"sine_outin"}],
+  "camera_bounces":[{"model":"spring","t":0.4,"duration":1.2,"count":2,"decay":0.42,"dx":14,"dy":-9,"zoom":0.12}],
+  "objects":[
+    {"name":"Ink","fixed":true,"layer":0,"color":"#111625","keys":[{"t":0}]},
+    {"name":"Lock","fixed":true,"size":[190,2],"color":"#58ECCE","keys":[{"t":0,"y":-108}]},
+    {"name":"Marker","size":[16,10],"color":"#FF6952","keys":[{"t":0,"y":-60},{"t":1.6,"x":60,"ease":"quad_outin"}],
+     "bounces":[
+       {"kind":"position","model":"spring","t":0.4,"duration":1.2,"count":2,"dx":10,"dy":30},
+       {"kind":"direction","model":"spring","t":0.4,"duration":1.2,"count":2,"degrees":28},
+       {"kind":"scale","model":"spring","t":0.4,"duration":1.2,"count":2,"amount":0.4}
+     ]}
+  ],
+  "text_groups":[{"text":"SPRING","start":0,"height":48,"motion":"rise","ease":"cubic_outin","color":"#DAFF61","transition":0.55,
+    "bounces":[{"kind":"position","model":"spring","t":0.4,"stagger":0.035,"dy":22,"count":2,"duration":1.2}]}],
+  "shots":[{"mode":"follow","targets":["Marker"],"start":1.9,"end":2.6,"blend":0.25},
+           {"mode":"fit","targets":["SPRING","Marker"],"start":2.6,"end":3.55,"blend":0.3,"max_zoom":1.3}]
+}

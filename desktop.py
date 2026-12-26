@@ -13,7 +13,7 @@ def run(src,out,mode):
 if __name__=='__main__':
     import tkinter as tk
     from tkinter import filedialog as fd,messagebox as msg,ttk
-    root=tk.Tk();root.title('Entry Typography 0.6');root.resizable(False,False)
+    root=tk.Tk();root.title('Entry Typography 0.7');root.resizable(False,False)
     def select(mode):
         src=Path(__file__).parent/'examples/focus.json' if mode=='demo' else fd.askopenfilename(filetypes=[('Entry','*.json *.ent' if mode=='analyze' else '*.json')])
         if not src:return

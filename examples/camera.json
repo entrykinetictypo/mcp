@@ -1,0 +1,8 @@
+{"name":"PARALLAX / 05","mode":"motion","duration":4,
+"camera":[{"t":0},{"t":2,"x":30,"y":15,"zoom":1.4,"rotation":90,"ease":"linear"},{"t":4,"x":0,"y":0,"zoom":1,"rotation":0}],
+"camera_bounces":[{"t":2.3,"duration":1,"zoom":0.1,"dy":10}],
+"objects":[{"name":"Ink","fixed":true,"layer":0,"keys":[{"t":0}]},
+{"name":"Marker","color":"#FF694D","size":[14,8],"keys":[{"t":0,"x":-60},{"t":2,"x":60,"rotation":-30,"scale":1.5,"ease":"linear"},{"t":4,"x":-60,"rotation":0,"scale":1}]},
+{"name":"Rail","size":[190,1],"color":"#547798","keys":[{"t":0,"y":-18}]}],
+"text_groups":[{"text":"SHIFT","height":30,"color":"#80FACA","start":0,"y":25,"motion":"rise","transition":0.6,"bounces":[{"kind":"position","t":0.85,"dy":12,"stagger":0.05}],"after":[{"t":2,"dx":-12,"dy":10,"rotation":-15},{"t":4}]},
+{"text":"CAMERA 05","height":9,"spacing":3,"fixed":true,"start":0,"y":-108,"motion":"rise"}]}

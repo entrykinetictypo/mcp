@@ -1,0 +1,12 @@
+{
+ "name":"Advanced native motion demo","mode":"motion","duration":5.0,
+ "groups":[{"name":"bg","start":0},{"name":"letters","start":0}],
+ "objects":[
+ {"name":"Background","size":[480,270],"color":"#12182b","group":"bg","layer":0,"keys":[{"t":0}]},
+ {"name":"ARC Path Test","size":[12,12],"color":"#ffb930","group":"letters","layer":3,"keys":[{"t":0.2,"x":-100,"y":-50},{"t":1.6,"x":100,"y":-50,"arc":180,"ease":"linear"},{"t":3,"x":-100,"y":-50,"arc":180,"ease":"smooth"},{"t":4.6,"x":100,"y":-50,"ease":"elastic_out"}]},
+ {"name":"Back Path Test","size":[10,10],"color":"#69e9d9","group":"letters","layer":3,"keys":[{"t":0.2,"x":-100,"y":-100},{"t":1.5,"x":100,"y":-100,"ease":"back_out"},{"t":3,"x":-100,"y":-100,"ease":"cubic_in"},{"t":4.6,"x":100,"y":-100,"ease":"circ_out"}]}
+ ],
+ "text_groups":[
+ {"name":"ARC","text":"ARC","group":"letters","height":54,"x":0,"y":50,"start":0.2,"motion":"fan","stagger":0.06,"transition":0.8,"entry_arc":90,"ease":"circ_in","color":"#f9f5e6","after":[{"t":2,"dx":35,"dy":20,"rotation":10,"ease":"sine_in","arc":-90},{"t":3.2,"dx":-35,"dy":0,"rotation":-10,"ease":"cubic_out"},{"t":4.7,"dx":0,"dy":0,"rotation":0,"ease":"elastic_out"}]}
+ ]
+}
