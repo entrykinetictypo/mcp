@@ -1,0 +1,9 @@
+{"name":"REBOUND / 04","mode":"motion","duration":5,
+"camera_bounces":[{"t":3,"duration":1.5,"zoom":0.16,"dx":8,"dy":-5,"count":3,"decay":0.5}],
+"objects":[{"name":"Ink","layer":0,"fixed":true,"color":"#10162B","keys":[{"t":0}]},
+{"name":"Line","size":[390,2],"color":"#67718B","keys":[{"t":0,"y":-45}]},
+{"name":"Dot","size":[12,12],"color":"#FC7357","keys":[{"t":0,"x":-170,"y":-35}],"bounces":[{"kind":"position","t":0.3,"duration":1.4,"dx":20,"dy":75}]}],
+"text_groups":[
+{"text":"POP","height":56,"x":-60,"color":"#79EBC4","start":0,"motion":"zoom","transition":0.2,"stagger":0.02,"bounces":[{"kind":"scale","t":0.45,"amount":0.32,"duration":1.2,"stagger":0.1}]},
+{"text":"UP","height":56,"x":98,"color":"#FFBF5E","start":0,"motion":"rise","transition":0.2,"bounces":[{"kind":"direction","t":1.6,"degrees":32,"duration":1.2,"stagger":0.08}]},
+{"text":"REBOUND","height":11,"spacing":4,"fixed":true,"y":-85,"start":0,"transition":0.15,"motion":"rise"}]}

@@ -164,6 +164,8 @@ def build(planpath,output):
     for i,track in enumerate(sorted(tracks,key=lambda x:-x.get('layer',1))):
         keys,end=keyframes(track,duration);name=track['name']
         composite=bool(director or d.get('camera') or d.get('compose_motion')) and (not track.get('fixed') or track.get('bounces'))
+        if not composite and (camera or track.get("bounces")):
+            composite=bounce.needs_composition(track,keys,end,camera)
         if composite:
             keys=lens.compose(track,keys,end,camkeys,camera,director)
             track=dict(track,bounces=[],fixed=True)
@@ -248,3 +250,4 @@ def main():
         result=benchmark(args.project,args.seconds,args.runs,args.output)
     print(json.dumps(result,ensure_ascii=False,indent=2))
 if __name__=='__main__':main()
+

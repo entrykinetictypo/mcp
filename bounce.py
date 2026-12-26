@@ -66,3 +66,23 @@ def compile_track(c,track,keys,end,tr,curves,camera):
             out.append(c.ease(base,tr(nextkey),key['t'],stop,curves.index(nextkey['ease']),nextkey['arc']))
     check(j==len(queue),track['name']+': bounce outside visible interval')
     return out
+
+
+def needs_composition(track, keys, end, camera):
+    """Use the native pulse on holds. Compose only overlapping transforms."""
+    queue=list(events(track.get('bounces', []), index=track.get('_index',0)))
+    if not track.get('fixed'):
+        queue.extend(e for e in camera if e[0]<end and e[1]>keys[0]['t'])
+    cursor=keys[0]['t']
+    i=0
+    for a,b,*_ in sorted(queue,key=lambda e:e[0]):
+        if a<cursor-1e-7 or b>end+1e-7:
+            return True
+        while i+1<len(keys) and keys[i+1]['t']<=a+1e-7:
+            i+=1
+        if i+1<len(keys):
+            left,right=keys[i:i+2]
+            if b>right['t']+1e-7 or any(left[k]!=right[k] for k in ('x','y','scale','rotation','alpha')):
+                return True
+        cursor=b
+    return False
